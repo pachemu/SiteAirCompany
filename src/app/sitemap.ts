@@ -9,6 +9,7 @@ export function getSitemapUrls(): string[] {
   const staticUrls = [
     SITE_URL.toString(),
     new URL("/catalog", SITE_URL).toString(),
+    new URL("/about", SITE_URL).toString(),
   ];
 
   try {
@@ -28,7 +29,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return urls.map((url) => ({
     url,
-    lastModified: new Date(),
     changeFrequency: "weekly" as const,
     priority:
       url === SITE_URL.toString()

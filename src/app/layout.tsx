@@ -13,22 +13,22 @@ import { Metrica } from "@/widgets/metrica/metrica";
 const anthropicSerif = localFont({
   src: [
     {
-      path: "../../public/fonts/Anthropic Serif-fontiko/AnthropicSerif-Display-Regular-Static.otf",
+      path: "../../public/fonts/Anthropic Serif-fontiko/AnthropicSerif-Display-Regular-Static.woff2",
       weight: "400",
       style: "normal",
     },
     {
-      path: "../../public/fonts/Anthropic Serif-fontiko/AnthropicSerif-Display-Medium-Static.otf",
+      path: "../../public/fonts/Anthropic Serif-fontiko/AnthropicSerif-Display-Medium-Static.woff2",
       weight: "500",
       style: "normal",
     },
     {
-      path: "../../public/fonts/Anthropic Serif-fontiko/AnthropicSerif-Display-Semibold-Static.otf",
+      path: "../../public/fonts/Anthropic Serif-fontiko/AnthropicSerif-Display-Semibold-Static.woff2",
       weight: "600",
       style: "normal",
     },
     {
-      path: "../../public/fonts/Anthropic Serif-fontiko/AnthropicSerif-Display-RegularItalic-Static.otf",
+      path: "../../public/fonts/Anthropic Serif-fontiko/AnthropicSerif-Display-RegularItalic-Static.woff2",
       weight: "400",
       style: "italic",
     },
@@ -68,7 +68,7 @@ export const metadata: Metadata = {
     description:
       "Купить кондиционер в Симферополе по выгодным ценам. Широкий выбор кондиционеров в Крыму. Установка кондиционеров в Симферополе и Крыму.",
     url: "https://кондиционеры-в-крыму.рф",
-    siteName: "Кониционеры симферополь",
+    siteName: "Кондиционеры в Крыму",
     images: [
       {
         url: "/images/products/conditioner_air.png",
@@ -98,9 +98,6 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  alternates: {
-    canonical: "https://кондиционеры-в-крыму.рф",
-  },
 };
 
 export default function RootLayout({
@@ -110,21 +107,20 @@ export default function RootLayout({
 }>) {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    "@type": "HVACBusiness",
+    "@id": "https://xn-----elcgfranhucdie6ae6c2b9ff.xn--p1ai/#business",
     name: "Кондиционеры в Крыму",
     image:
-      "https://кондиционеры-в-крыму.рф/images/products/conditioner_air.png",
+      "https://xn-----elcgfranhucdie6ae6c2b9ff.xn--p1ai/images/products/conditioner_air.png",
     description:
       "Продажа и профессиональная установка кондиционеров в Симферополе и Крыму",
-    url: "https://кондиционеры-в-крыму.рф",
+    url: "https://xn-----elcgfranhucdie6ae6c2b9ff.xn--p1ai",
     telephone: "+7-978-839-02-72",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Симферополь",
       addressLocality: "Симферополь",
       addressRegion: "Республика Крым",
       addressCountry: "RU",
-      postalCode: "295000",
     },
     areaServed: [
       {
@@ -141,7 +137,9 @@ export default function RootLayout({
       "@type": "Service",
       name: "Установка кондиционеров",
       provider: {
-        "@type": "LocalBusiness",
+        "@type": "HVACBusiness",
+        "@id":
+          "https://xn-----elcgfranhucdie6ae6c2b9ff.xn--p1ai/#business",
         name: "Кондиционеры в Крыму",
       },
     },
