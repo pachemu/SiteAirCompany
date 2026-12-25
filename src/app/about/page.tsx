@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { BRAND_NAME, OG_IMAGE } from "@/shared/config/site";
 import { PHONE_E164, PHONE_HUMAN, TELEGRAM_LINK } from "@/shared/config/contacts";
 
 export const metadata: Metadata = {
-  title: "О нас — Кондиционеры в Крыму",
+  title: { absolute: "Монтаж кондиционеров в Симферополе — о компании" },
   description:
     "ИП Ионин Алексей Иванович — продажа и профессиональная установка кондиционеров в Симферополе и по всему Крыму. Гарантия, чистый монтаж, подбор мощности.",
   alternates: {
@@ -15,16 +16,11 @@ export const metadata: Metadata = {
     description:
       "Продажа и профессиональная установка кондиционеров в Симферополе и по всему Крыму.",
     url: "/about",
-    siteName: "Кондиционеры в Крыму",
+    siteName: BRAND_NAME,
+    images: [OG_IMAGE],
     locale: "ru_RU",
     type: "website",
   },
-  keywords: [
-    "кондиционеры крым",
-    "установка кондиционеров симферополь",
-    "монтаж кондиционеров",
-    "о компании",
-  ],
 };
 
 const SCENARIOS = [
@@ -47,8 +43,8 @@ const SCENARIOS = [
 
 const BENEFITS = [
   {
-    title: "Монтаж за 3 часа",
-    description: "Приезжаем вовремя, работаем чётко по плану.",
+    title: "Монтаж за 1 день",
+    description: "Выезд и монтаж за 1 день, сама установка занимает 2–3 часа.",
     emoji: "⏱",
   },
   {
@@ -95,12 +91,12 @@ function SectionHeading({
   return (
     <div className="mb-4 space-y-3 md:mb-6">
       <p
-        className={`text-xs font-bold uppercase tracking-[0.2em] ${light ? "text-white/60" : "text-[#0891b2]"}`}
+        className={`text-xs font-bold uppercase tracking-[0.2em] ${light ? "text-white/80" : "text-[#0e7490]"}`}
       >
         {label}
       </p>
       <h2
-        className={`mb-16 font-serif text-3xl font-normal tracking-tight md:mb-24 md:text-4xl ${light ? "text-white" : "text-[#0c1527]"}`}
+        className={`font-serif text-3xl font-normal tracking-tight md:text-4xl ${light ? "text-white" : "text-[#0c1527]"}`}
       >
         {title}
       </h2>
@@ -117,16 +113,16 @@ function SectionHeading({
 
 export default function AboutPage() {
   return (
-    <main className="flex flex-1 text-[#0c1527]">
+    <div className="flex flex-1 text-[#0c1527]">
       <div className="w-full">
-        <section className="relative overflow-hidden bg-gradient-to-br from-cyan-400 via-cyan-500 to-blue-500 px-4 py-8 md:px-6 md:py-12">
+        <section className="relative overflow-hidden bg-gradient-to-br from-cyan-700 via-cyan-700 to-blue-700 px-4 py-8 md:px-6 md:py-12">
           <div className="pointer-events-none absolute inset-0 overflow-hidden">
             <div className="absolute -left-24 top-0 h-72 w-72 rounded-full bg-cyan-400/20 blur-3xl" />
             <div className="absolute -right-24 bottom-0 h-72 w-72 rounded-full bg-blue-500/20 blur-3xl" />
           </div>
 
           <div className="relative mx-auto max-w-6xl">
-            <nav className="mb-8 flex items-center gap-2 text-sm text-white/60">
+            <nav className="mb-8 flex items-center gap-2 text-sm text-white/80">
               <Link href="/" className="transition-colors hover:text-white">
                 Главная
               </Link>
@@ -135,7 +131,7 @@ export default function AboutPage() {
             </nav>
 
             <div className="max-w-3xl space-y-5 text-center md:text-left">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/60">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/80">
                 ИП Ионин Алексей Иванович
               </p>
               <h1 className="font-serif text-4xl font-normal leading-tight tracking-tight text-white md:text-5xl lg:text-[3.25rem]">
@@ -203,7 +199,7 @@ export default function AboutPage() {
                   key={item.title}
                   className="rounded-3xl bg-white p-6 shadow-sm md:p-7"
                 >
-                  <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-[#0891b2]/10 text-lg font-bold text-[#0891b2]">
+                  <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-[#0891b2]/10 text-lg font-bold text-[#0e7490]">
                     {item.emoji}
                   </div>
                   <h3 className="text-base font-bold text-[#0c1527]">{item.title}</h3>
@@ -257,7 +253,7 @@ export default function AboutPage() {
                   description="Напишите в Telegram — ответим быстро, подберём кондиционер и озвучим стоимость с установкой."
                   light
                 />
-                <p className="text-sm text-white/60">
+                <p className="text-sm text-white/80">
                   Телефон:{" "}
                   <a href={`tel:${PHONE_E164}`} className="font-bold text-white">
                     {PHONE_HUMAN}
@@ -284,6 +280,6 @@ export default function AboutPage() {
           </div>
         </section>
       </div>
-    </main>
+    </div>
   );
 }

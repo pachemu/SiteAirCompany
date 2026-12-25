@@ -9,26 +9,36 @@ import { PHONE_E164, PHONE_HUMAN } from "@/shared/config/contacts";
 const CASCADE_UNITS = [
   {
     src: "/images/products/product-images/RAC2026/RAC-QUANTUM-BLACK.png",
+    width: 442,
+    height: 289,
     alt: "Haier Quantum — настенная сплит-система",
     wrapperClass: "right-[2%] top-[2%] z-40 w-[46%] animate-[float_6s_ease-in-out_infinite]",
   },
   {
-    src: "/images/products/product-images/RAC2026/RAC-STELLAR-HP-SILVER.png",
+    src: "/images/products/product-images/RAC2026/RAC-STELLAR-HP-SILVER.webp",
+    width: 940,
+    height: 552,
     alt: "Haier Stellar — компактная модель",
     wrapperClass: "left-0 top-[14%] z-30 w-[42%] animate-[float_7s_ease-in-out_0.8s_infinite]",
   },
   {
-    src: "/images/products/product-images/RAC2026/RAC-JADE-SM-SILVER.png",
+    src: "/images/products/product-images/RAC2026/RAC-JADE-SM-SILVER.webp",
+    width: 517,
+    height: 277,
     alt: "Haier Jade — премиальная серия",
     wrapperClass: "right-[8%] top-[36%] z-20 w-[48%] animate-[float_5.5s_ease-in-out_1.2s_infinite]",
   },
   {
     src: "/images/products/product-images/RAC2025/RAC-LIGHTERA-DC-INVERTER-PINK.jpg",
+    width: 751,
+    height: 311,
     alt: "Haier Lightera — инверторная модель",
     wrapperClass: "bottom-[18%] left-[6%] z-10 w-[44%] animate-[float_6.5s_ease-in-out_0.4s_infinite]",
   },
   {
     src: "/images/products/product-images/HEC/HEC-2U-MULTI-WHITE.png",
+    width: 863,
+    height: 416,
     alt: "Внутренний блок кондиционера HEC",
     wrapperClass: "bottom-[2%] right-[4%] z-10 w-[40%] animate-[float_7.5s_ease-in-out_1.8s_infinite]",
   },
@@ -55,17 +65,21 @@ function SnowflakeIcon() {
 function UnitCard({
   src,
   alt,
+  width,
+  height,
   wrapperClass,
-}: (typeof CASCADE_UNITS)[number]) {
+  priority,
+}: (typeof CASCADE_UNITS)[number] & { priority: boolean }) {
   return (
     <div className={`absolute ${wrapperClass}`}>
       <div className="rounded-2xl bg-white/12 p-3 shadow-2xl shadow-blue-950/25 ring-1 ring-white/25 backdrop-blur-md sm:rounded-3xl sm:p-4">
         <Image
           src={src}
           alt={alt}
-          width={320}
-          height={160}
-          priority
+          width={width}
+          height={height}
+          priority={priority}
+          sizes="(min-width: 1024px) 270px, 45vw"
           className="h-auto w-full drop-shadow-2xl"
         />
       </div>
@@ -86,12 +100,12 @@ export function HomeHero() {
           </div>
 
           <h1 className="font-serif text-4xl font-normal leading-[1.08] tracking-tight text-white md:text-5xl lg:text-[3.5rem] xl:text-[3.75rem]">
-            Профессиональный монтаж и ремонт кондиционеров
+            Профессиональный монтаж и ремонт кондиционеров в Симферополе
           </h1>
 
           <p className="max-w-lg text-base leading-relaxed text-white/80 md:text-lg">
             Чистая установка с пылесосом — без пыли и грязи в квартире. Подберём
-            мощность под вашу площадь, доставим и смонтируем за один день.
+            мощность под вашу площадь, доставим и смонтируем. Выезд и монтаж за 1 день, сама установка занимает 2–3 часа.
             Официальная гарантия на оборудование Haier и HEC.
           </p>
 
@@ -128,8 +142,8 @@ export function HomeHero() {
           </div>
 
           <div className="relative h-full min-h-[420px] w-full sm:min-h-[480px] lg:min-h-[540px]">
-            {CASCADE_UNITS.map((unit) => (
-              <UnitCard key={unit.src} {...unit} />
+            {CASCADE_UNITS.map((unit, index) => (
+              <UnitCard key={unit.src} {...unit} priority={index < 2} />
             ))}
           </div>
 

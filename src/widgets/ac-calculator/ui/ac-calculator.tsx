@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   CloseOutlined,
   ThunderboltOutlined,
@@ -9,7 +9,8 @@ import {
 } from "@ant-design/icons";
 
 import type { Product } from "@/entities/product";
-import productsData from "@/entities/product/model/products.data.json";
+import { formatProductPrice } from "@/entities/product/lib/format-product-price";
+import { PHONE_E164 } from "@/shared/config/contacts";
 
 type Step = "rooms" | "area" | "silence" | "winter" | "budget" | "results";
 
@@ -71,14 +72,13 @@ function isInverter(product: Product): boolean {
 }
 
 function filterProducts(
+  all: Product[],
   rooms: RoomsOption,
   area: AreaOption,
   silence: SilenceOption,
   winter: WinterOption,
   budget: BudgetOption,
 ): Product[] {
-  const all = productsData as unknown as Product[];
-
   let list = all.filter((p) =>
     rooms === "multi" ? p.category === "Мультисплит" : SPLIT_CATS.includes(p.category),
   );
@@ -164,13 +164,13 @@ function Card({ p }: { p: Product }) {
         <div className="flex items-center justify-between text-zinc-300">
           <span>Цена</span>
           <span className="font-medium text-white">
-            {typeof p.price === "number" ? p.price.toLocaleString("ru-RU") + " ₽" : p.price}
+            {formatProductPrice(p.price)}
           </span>
         </div>
       </div>
       <a
-        href="tel:+79788390272"
-        className="mt-auto inline-flex h-10 w-full items-center justify-center rounded-xl bg-cyan-400 text-sm font-semibold text-white transition-colors hover:bg-cyan-500"
+        href={`tel:${PHONE_E164}`}
+        className="mt-auto inline-flex h-10 w-full items-center justify-center rounded-xl bg-cyan-700 text-sm font-semibold text-white transition-colors hover:bg-cyan-800"
       >
         Узнать цену / Заказать
       </a>
@@ -186,7 +186,6 @@ export function AcCalculator() {
   const [area, setArea] = useState<AreaOption | null>(null);
   const [silence, setSilence] = useState<SilenceOption | null>(null);
   const [winter, setWinter] = useState<WinterOption | null>(null);
-  const [budget, setBudget] = useState<BudgetOption | null>(null);
   const [results, setResults] = useState<Product[]>([]);
 
   const reset = () => {
@@ -195,23 +194,36 @@ export function AcCalculator() {
     setArea(null);
     setSilence(null);
     setWinter(null);
-    setBudget(null);
     setResults([]);
   };
 
   const close = () => { setIsOpen(false); setFs(false); reset(); };
 
-  const idx = step === "rooms" ? 1 : step === "area" ? 2 : step === "silence" ? 3 : step === "winter" ? 4 : step === "budget" ? 5 : 5;
+  // база товаров (~240 КБ) грузится только при подборе, а не на каждой странице
+  const showResults = async (budget: BudgetOption) => {
+    const { default: data } = await import("@/entities/product/model/products.data.json");
+    setResults(filterProducts(data as Product[], rooms!, area!, silence!, winter!, budget));
+    setStep("results");
+  };
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") close();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  });
 
   return (
     <>
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-cyan-400 text-white shadow-lg shadow-cyan-400/40 transition-all hover:bg-cyan-500 hover:scale-105 active:scale-95 md:bottom-6 md:right-6"
+        className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-cyan-700 text-white shadow-lg shadow-cyan-700/40 transition-all hover:bg-cyan-800 hover:scale-105 active:scale-95 md:bottom-6 md:right-6"
         aria-label="Подобрать кондиционер"
       >
-        <ThunderboltOutlined className="text-xl" />
+        <ThunderboltOutlined className="text-xl text-white" />
       </button>
 
       {isOpen && (
@@ -226,14 +238,14 @@ export function AcCalculator() {
               </div>
               <div className="flex items-center gap-1">
                 <button type="button" onClick={() => setFs(!fs)}
-                  className="flex h-8 w-8 items-center justify-center rounded-lg text-zinc-400 transition-colors hover:bg-white/10 hover:text-white"
+                  className="flex h-10 w-10 items-center justify-center rounded-lg text-zinc-400 transition-colors hover:bg-white/10 hover:text-white"
                   aria-label={fs ? "Свернуть" : "Развернуть"}>
-                  {fs ? <ShrinkOutlined /> : <ExpandOutlined />}
+                  {fs ? <ShrinkOutlined className="text-zinc-300" /> : <ExpandOutlined className="text-zinc-300" />}
                 </button>
                 <button type="button" onClick={close}
-                  className="flex h-8 w-8 items-center justify-center rounded-lg text-zinc-400 transition-colors hover:bg-white/10 hover:text-white"
+                  className="flex h-10 w-10 items-center justify-center rounded-lg text-zinc-400 transition-colors hover:bg-white/10 hover:text-white"
                   aria-label="Закрыть">
-                  <CloseOutlined />
+                  <CloseOutlined className="text-zinc-300" />
                 </button>
               </div>
             </div>
@@ -280,11 +292,7 @@ export function AcCalculator() {
                   <Header n={5} total={5} title="Какой бюджет в приоритете?" sub="Подберём по цене и качеству" />
                   <div className="grid grid-cols-1 gap-2">
                     {BUDGET.map((o) => (
-                      <Btn key={o.value} label={o.label} desc={o.desc} onClick={() => {
-                        setBudget(o.value);
-                        setResults(filterProducts(rooms!, area!, silence!, winter!, o.value));
-                        setStep("results");
-                      }} />
+                      <Btn key={o.value} label={o.label} desc={o.desc} onClick={() => void showResults(o.value)} />
                     ))}
                   </div>
                 </div>
@@ -292,13 +300,13 @@ export function AcCalculator() {
 
               {step === "results" && (
                 <div>
-                  <Header n={5} total={5} title="Идеальные варианты для вас" sub={`Подобрали ${results.length} ${results.length === 1 ? "модель" : "моделей"}`} />
+                  <Header n={5} total={5} title={results.length ? "Идеальные варианты для вас" : "Ничего не подобралось"} sub={results.length ? `Моделей: ${results.length}` : "Измените ответы или позвоните нам — подберём вручную"} />
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     {results.map((p) => <Card key={p.id} p={p} />)}
                   </div>
                   <div className="mt-6 text-center">
                     <button type="button" onClick={reset}
-                      className="rounded-full border border-white/20 bg-white/5 px-6 py-2.5 text-sm font-medium text-zinc-300 transition-colors hover:bg-white/10 hover:text-white">
+                      className="rounded-full border border-white/20 bg-white/5 px-6 py-2.5 text-sm font-medium text-zinc-300! transition-colors hover:bg-white/10 hover:text-white!">
                       Начать заново
                     </button>
                   </div>

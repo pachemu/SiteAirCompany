@@ -10,11 +10,20 @@ export const SITE_HOST = domainToASCII(
     : FALLBACK_UNICODE_DOMAIN,
 );
 
-export const SITE_URL = new URL(
-  `${DEFAULT_PROTOCOL}://${SITE_HOST || "xn----btbho0a0b6b.xn--p1ai"}`,
-);
+export const SITE_URL = new URL(`${DEFAULT_PROTOCOL}://${SITE_HOST}`);
 
-export const SITE_NAME = "Ионин Кондиционер";
-export const SITE_TITLE = "Кондиционеры в Крыму — Продажа и Установка";
-export const SITE_DESCRIPTION =
-  "Продажа, монтаж и установка кондиционеров в Симферополе и по всему Крыму. Подбор модели, профессиональный монтаж и официальная гарантия на оборудование и работы.";
+export const BUSINESS_ID = `${SITE_URL}#business`;
+export const BRAND_NAME = "Кондиционеры в Крыму";
+
+export const OG_IMAGE = {
+  url: "/og.png",
+  width: 1200,
+  height: 630,
+  alt: "Кондиционеры в Симферополе и Крыму: продажа и установка",
+};
+
+/** Абсолютный канонический URL; у страниц всегда слэш на конце (trailingSlash). */
+export function pageUrl(path: string) {
+  return new URL(`${path.replace(/\/+$/, "")}/`, SITE_URL).toString();
+}
+

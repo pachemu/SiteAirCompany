@@ -1,34 +1,34 @@
 import Link from "next/link";
+import { LeadRequestButton } from "@/features/lead-request";
 import { EMAIL, PHONE_E164, PHONE_HUMAN } from "@/shared/config/contacts";
 
 export function Footer() {
   return (
-    <footer className="bg-[#0c1527] px-4 py-10 text-white md:py-16">
+    <footer className="bg-[#0c1527] px-4 pb-24 pt-10 text-white md:pt-16">
       <div className="mx-auto max-w-6xl">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
           <div className="flex flex-col gap-4">
-            <h4 className="m-0 text-xl font-bold">Кондиционеры в Крыму</h4>
-            <p className="max-w-xs text-sm text-white/50">
+            <p className="m-0 text-xl font-bold">Кондиционеры в Крыму</p>
+            <p className="max-w-xs text-sm text-white/70">
               Профессиональный подбор и монтаж климатических систем по всему Крыму.
             </p>
-            <p className="max-w-xs text-xs leading-relaxed text-white/30">
-              Продажа и установка кондиционеров в Симферополе и Крыму. Работаем по
-              82 региону. Телефон: {PHONE_HUMAN}.
+            <p className="max-w-xs text-xs leading-relaxed text-white/60">
+              Продажа и установка кондиционеров в Симферополе и Крыму. Работаем по всему Крыму. Телефон: {PHONE_HUMAN}.
             </p>
           </div>
 
           <div className="flex flex-col gap-4">
-            <h5 className="m-0 font-semibold">Навигация</h5>
+            <p className="m-0 font-semibold">Навигация</p>
             <nav className="flex flex-col gap-2">
               <Link
                 href="/catalog"
-                className="text-sm text-white/50 transition-colors hover:text-[#22d3ee]"
+                className="py-1 text-sm text-white/70 transition-colors hover:text-[#22d3ee]"
               >
                 Каталог товаров
               </Link>
               <Link
                 href="/about"
-                className="text-sm text-white/50 transition-colors hover:text-[#22d3ee]"
+                className="py-1 text-sm text-white/70 transition-colors hover:text-[#22d3ee]"
               >
                 О нас
               </Link>
@@ -36,7 +36,9 @@ export function Footer() {
           </div>
 
           <div className="flex flex-col gap-4 md:items-end">
-            <h5 className="m-0 font-semibold">Связаться с нами</h5>
+            <LeadRequestButton className="min-h-11 w-fit rounded-full bg-cyan-700 px-5 text-sm font-semibold text-white! hover:bg-cyan-800">
+              Связаться с нами
+            </LeadRequestButton>
             <div className="flex flex-col gap-2 md:items-end">
               <a
                 href={`tel:${PHONE_E164}`}
@@ -46,11 +48,11 @@ export function Footer() {
               </a>
               <a
                 href={`mailto:${EMAIL}`}
-                className="text-sm text-white/50 transition-colors hover:text-[#22d3ee]"
+                className="py-1 text-sm text-white/70 transition-colors hover:text-[#22d3ee]"
               >
                 {EMAIL}
               </a>
-              <span className="text-sm text-white/30">
+              <span className="text-sm text-white/60">
                 Респ. Крым, г. Симферополь
               </span>
             </div>
@@ -59,7 +61,7 @@ export function Footer() {
 
         <div className="my-8 h-px w-full bg-white/10" />
 
-        <div className="flex flex-col items-center justify-between gap-4 text-xs text-white/30 md:flex-row">
+        <div className="flex flex-col items-center justify-between gap-4 text-xs text-white/60 md:flex-row">
           <span>© {new Date().getFullYear()} Кондиционеры в Крыму. ИП Ионин Алексей Иванович</span>
           <span>Кондиционеры-в-крыму.рф</span>
         </div>

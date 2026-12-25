@@ -4,12 +4,15 @@ import {
   DEFAULT_CATALOG_FILTERS,
 } from "@/features/catalog-filters";
 import { CatalogShowcase } from "@/widgets/catalog-showcase";
-import { Metadata } from "next";
+import type { Metadata } from "next";
+
+import { ProductLinks } from "@/entities/product/ui/product-links";
+import { BRAND_NAME, OG_IMAGE } from "@/shared/config/site";
 
 export const metadata: Metadata = {
-  title: "Каталог кондиционеров в Симферополе | Купить кондиционер в Крыму",
+  title: { absolute: "Каталог кондиционеров в Симферополе — цены в Крыму" },
   description:
-    "Каталог кондиционеров в Симферополе. Купить кондиционер в Крыму по лучшим ценам. Установка и монтаж кондиционеров в 82 регионе.",
+    "Каталог кондиционеров Haier и HEC с ценами: сплит, мультисплит, канальные и кассетные модели. Установка в Симферополе и по всему Крыму.",
   alternates: {
     canonical: "/catalog",
   },
@@ -18,18 +21,13 @@ export const metadata: Metadata = {
     description:
       "Подбор и установка кондиционеров Haier и HEC в Симферополе и по всему Крыму.",
     url: "/catalog",
-    siteName: "Кондиционеры в Крыму",
+    siteName: BRAND_NAME,
+    images: [OG_IMAGE],
     locale: "ru_RU",
     type: "website",
   },
-  keywords: [
-    "кондиционеры симферополь",
-    "купить кондиционер",
-    "купить в крыму",
-    "установка кондиционера",
-    "установка в симферополе",
-  ],
 };
+
 export default async function CatalogPage() {
   const products = await getProducts();
   const filterOptions = getCatalogFilterOptions(products);
@@ -49,7 +47,7 @@ export default async function CatalogPage() {
   }));
 
   return (
-    <main className="flex flex-1 bg-[#f8fafc] text-[#0c1527]">
+    <div className="flex flex-1 bg-[#f8fafc] text-[#0c1527]">
       <div className="mx-auto flex w-full flex-1 flex-col gap-8 px-4 py-8 md:px-6 xl:px-8">
         <h1 className="text-3xl font-bold tracking-tight text-[#0c1527] md:text-4xl">
           Каталог кондиционеров в Симферополе
@@ -60,7 +58,20 @@ export default async function CatalogPage() {
           filters={DEFAULT_CATALOG_FILTERS}
           options={filterOptions}
         />
+        <section className="space-y-3">
+          <h2 className="text-2xl font-bold">Все модели по типам</h2>
+          {filterOptions.areas.map((category) => (
+            <details key={category} className="rounded-2xl bg-[#e2e8f0]/60 p-4">
+              <summary className="cursor-pointer font-semibold">{category}</summary>
+              <div className="pt-4">
+                <ProductLinks
+                  products={products.filter((product) => product.category === category)}
+                />
+              </div>
+            </details>
+          ))}
+        </section>
       </div>
-    </main>
+    </div>
   );
 }

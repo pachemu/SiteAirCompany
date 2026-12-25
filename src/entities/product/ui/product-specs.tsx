@@ -35,22 +35,13 @@ export function ProductSpecs({ product }: ProductSpecsProps) {
     {
       key: "energyClass",
       label: "Класс энергоэффективности",
-      children: product.energyClass,
+      children: product.energyClass || "—",
     },
     {
       key: "category",
       label: "Категория",
       children: product.category,
     },
-    ...(product.area
-      ? [
-          {
-            key: "area",
-            label: "Площадь помещения",
-            children: product.area,
-          },
-        ]
-      : []),
     {
       key: "features",
       label: "Особенности",
@@ -58,7 +49,7 @@ export function ProductSpecs({ product }: ProductSpecsProps) {
         features.length === 0 ? (
           <span className="text-[#64748b]">—</span>
         ) : (
-          <span className="m-0 space-y-1 pl-5">{features.join(", ")}</span>
+          <span className="break-words">{features.join(", ")}</span>
         ),
     },
   ];
