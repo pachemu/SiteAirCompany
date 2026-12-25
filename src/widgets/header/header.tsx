@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { CloseOutlined, MenuOutlined } from "@ant-design/icons";
 
-import { PHONE_E164 } from "@/shared/config/contacts";
+import { LeadRequestButton } from "@/features/lead-request";
 
 const NAV_LINKS = [
   { href: "/", label: "Главная" },
@@ -23,7 +23,7 @@ export function Header() {
             href="/"
             className="flex min-w-0 items-center gap-2 font-bold tracking-tight text-[#0c1527] text-sm md:text-base lg:text-lg"
           >
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0891b2] text-xs font-bold text-white">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0e7490] text-xs font-bold text-white">
               КК
             </span>
             <span className="truncate">Кондиционеры в Крыму</span>
@@ -42,17 +42,17 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <a
-              href={`tel:${PHONE_E164}`}
-              className="hidden rounded-full bg-cyan-400 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-cyan-500 sm:inline-flex"
+            <LeadRequestButton
+              className="hidden rounded-full bg-cyan-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-cyan-800 sm:inline-flex"
             >
-              Связаться
-            </a>
+              Связаться с нами
+            </LeadRequestButton>
 
             <button
               type="button"
               className="flex h-10 w-10 items-center justify-center rounded-full text-[#334155] transition-colors hover:bg-[#f1f5f9] md:hidden"
               onClick={() => setMobileOpen(!mobileOpen)}
+              aria-expanded={mobileOpen}
               aria-label={mobileOpen ? "Закрыть меню" : "Открыть меню"}
             >
               {mobileOpen ? (
@@ -76,13 +76,12 @@ export function Header() {
                 {label}
               </Link>
             ))}
-            <a
-              href={`tel:${PHONE_E164}`}
-              className="max-md:flex max-md:w-full max-md:items-center max-md:justify-center max-md:rounded-2xl max-md:bg-cyan-400 max-md:p-3 max-md:text-center max-md:text-sm max-md:font-semibold max-md:text-white max-md:transition-colors max-md:hover:bg-cyan-500 rounded-2xl bg-cyan-400 px-4 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-cyan-500"
-              onClick={() => setMobileOpen(false)}
+            <LeadRequestButton
+              className="rounded-2xl bg-cyan-700 px-4 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-cyan-800"
+              onClose={() => setMobileOpen(false)}
             >
-              Связаться
-            </a>
+              Связаться с нами
+            </LeadRequestButton>
           </nav>
         )}
       </div>

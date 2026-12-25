@@ -7,7 +7,7 @@ import {
   type CatalogFilterOptions,
   type CatalogFilters,
 } from "../model/types";
-import { Button, Select } from "antd";
+import { Button, Input, Select } from "antd";
 
 type CatalogFiltersPanelProps = {
   filters: CatalogFilters;
@@ -15,7 +15,6 @@ type CatalogFiltersPanelProps = {
   options: CatalogFilterOptions;
   resultCount: number;
   totalCount: number;
-  isPending: boolean;
   onSearchChange: (value: string) => void;
   onAreaChange: (value: string) => void;
   onSortChange: (value: CatalogFilters["sort"]) => void;
@@ -42,7 +41,6 @@ export function CatalogFiltersPanel({
   options,
   resultCount,
   totalCount,
-  isPending,
   onSearchChange,
   onAreaChange,
   onSortChange,
@@ -53,9 +51,6 @@ export function CatalogFiltersPanel({
     FEATURES.includes(feature),
   );
   const [featuresExpanded, setFeaturesExpanded] = useState(false);
-  const onChangeSelect = (event: string) => {
-    onAreaChange(event);
-  };
 
   const priceSortValue = CATALOG_SORT_PRICE_OPTIONS.some(
     (option) => option.value === filters.sort,
@@ -81,27 +76,18 @@ export function CatalogFiltersPanel({
             </h2>
           </div>
 
-          <div className="flex items-center gap-3">
-            {isPending ? (
-              <span className="text-sm text-[#475569]">
-                Обновляем каталог...
-              </span>
-            ) : null}
-          </div>
         </div>
 
         <div className="grid gap-4 xl:grid-cols-[minmax(0,2fr)_repeat(3,minmax(220px,1fr))]">
           <label className="flex flex-col gap-2 text-sm font-medium">
             Поиск по названию и модели
-            <Select
-              showSearch={{ filterOption: false, onSearch: onSearchChange }}
-              value={searchValue || undefined}
+            <Input
+              type="search"
+              size="large"
+              value={searchValue}
               placeholder="HEC, Multi, Haier..."
-              defaultActiveFirstOption={false}
-              suffixIcon={null}
-              onChange={(value) => onSearchChange(value)}
-              notFoundContent={null}
-              className="h-13 rounded-2xl border border-[#CBD5E1] bg-[#F8FAFC] px-2"
+              maxLength={100}
+              onChange={(event) => onSearchChange(event.target.value)}
               allowClear
             />
           </label>
@@ -109,13 +95,13 @@ export function CatalogFiltersPanel({
           <label className="flex flex-col gap-2 text-sm font-medium">
             Тип кондиционера
             <Select
-              placeholder="Стандарт"
+              placeholder="Все типы"
               size="large"
               className="h-13 w-full"
               style={{ borderRadius: "1rem" }}
-              onChange={onChangeSelect}
+              onChange={onAreaChange}
               options={[
-                { label: "Любая площадь", value: "" },
+                { label: "Все типы", value: "" },
                 ...options.areas.map((area) => ({
                   label: area,
                   value: area,

@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, useTransition } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useMemo, useState } from "react";
 import { Pagination } from "antd";
 
 import type { Product } from "@/entities/product";
@@ -45,9 +44,6 @@ export function CatalogShowcase({
   filters,
   options,
 }: CatalogShowcaseProps) {
-  const router = useRouter();
-  const pathname = usePathname();
-  const [isPending, startTransition] = useTransition();
   const [draftFilters, setDraftFilters] = useState(filters);
 
   useEffect(() => {
@@ -68,22 +64,27 @@ export function CatalogShowcase({
     return filteredProducts.slice(start, start + PAGE_SIZE);
   }, [currentPage, filteredProducts]);
 
-  function replaceCatalogRoute(nextFilters: CatalogFilters) {
-    const currentPathname = pathname ?? "/catalog";
-    const nextSearchParams = createCatalogSearchParams(nextFilters);
-    const nextHref = nextSearchParams
-      ? `${currentPathname}?${nextSearchParams}`
-      : currentPathname;
-
-    startTransition(() => {
-      router.replace(nextHref, { scroll: false });
-    });
-  }
-
+  // replaceState вместо router.replace: статике не нужен запрос RSC на каждый символ
   function updateFilters(nextFilters: CatalogFilters) {
     setDraftFilters(nextFilters);
-    replaceCatalogRoute(nextFilters);
+    const search = createCatalogSearchParams(nextFilters);
+    const { pathname } = window.location;
+    window.history.replaceState(null, "", search ? `${pathname}?${search}` : pathname);
   }
+
+  const resetFilters = () => updateFilters(DEFAULT_CATALOG_FILTERS);
+
+  const pagination = totalPages > 1 && (
+    <div className="flex justify-center pt-4">
+      <Pagination
+        current={currentPage}
+        total={filteredProducts.length}
+        pageSize={PAGE_SIZE}
+        onChange={(page) => updateFilters({ ...draftFilters, page })}
+        showSizeChanger={false}
+      />
+    </div>
+  );
 
   return (
     <section className="space-y-6">
@@ -93,7 +94,6 @@ export function CatalogShowcase({
         options={options}
         resultCount={filteredProducts.length}
         totalCount={totalProducts}
-        isPending={isPending}
         onSearchChange={(query) =>
           updateFilters({
             ...draftFilters,
@@ -124,41 +124,13 @@ export function CatalogShowcase({
             page: 1,
           })
         }
-        onReset={() => {
-          updateFilters(DEFAULT_CATALOG_FILTERS);
-        }}
+        onReset={resetFilters}
       />
-      <div className="flex justify-center pt-4">
-        <Pagination
-          current={currentPage}
-          total={filteredProducts.length}
-          pageSize={PAGE_SIZE}
-          onChange={(page) =>
-            updateFilters({
-              ...draftFilters,
-              page,
-            })
-          }
-          showSizeChanger={false}
-        />
-      </div>
+      {pagination}
 
-      <CatalogGrid products={pagedProducts} />
+      <CatalogGrid products={pagedProducts} onReset={resetFilters} />
 
-      <div className="flex justify-center pt-4">
-        <Pagination
-          current={currentPage}
-          total={filteredProducts.length}
-          pageSize={PAGE_SIZE}
-          onChange={(page) =>
-            updateFilters({
-              ...draftFilters,
-              page,
-            })
-          }
-          showSizeChanger={false}
-        />
-      </div>
+      {pagination}
     </section>
   );
 }

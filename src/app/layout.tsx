@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-
-import "antd/dist/reset.css";
+import { AntdRegistry } from "@ant-design/nextjs-registry";
 
 import { Footer } from "@/widgets/footer";
 import { Header } from "@/widgets/header";
@@ -9,36 +8,18 @@ import { AcCalculator } from "@/widgets/ac-calculator/ui/ac-calculator";
 
 import "./globals.css";
 import { Metrica } from "@/widgets/metrica/metrica";
+import { PHONE_E164 } from "@/shared/config/contacts";
+import { BRAND_NAME, BUSINESS_ID, OG_IMAGE, SITE_URL } from "@/shared/config/site";
 
-const anthropicSerif = localFont({
-  src: [
-    {
-      path: "../../public/fonts/Anthropic Serif-fontiko/AnthropicSerif-Display-Regular-Static.woff2",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../../public/fonts/Anthropic Serif-fontiko/AnthropicSerif-Display-Medium-Static.woff2",
-      weight: "500",
-      style: "normal",
-    },
-    {
-      path: "../../public/fonts/Anthropic Serif-fontiko/AnthropicSerif-Display-Semibold-Static.woff2",
-      weight: "600",
-      style: "normal",
-    },
-    {
-      path: "../../public/fonts/Anthropic Serif-fontiko/AnthropicSerif-Display-RegularItalic-Static.woff2",
-      weight: "400",
-      style: "italic",
-    },
-  ],
+const ptSerif = localFont({
+  src: "./fonts/PTSerif-Regular.woff2",
+  weight: "400",
   variable: "--font-serif",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://кондиционеры-в-крыму.рф"),
+  metadataBase: SITE_URL,
   title: {
     default: "Купить кондиционер в Симферополе | Кондиционеры в Крыму",
     template: "%s | Кондиционеры Симферополь",
@@ -57,35 +38,21 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "ИП Ионин Алексей Иванович" }],
   creator: "Ионин Алексей Иванович",
-  publisher: "Кондиционеры в Крыму ИП Ионин Алексей Иванович",
+  publisher: "Кондиционеры в Крыму, ИП Ионин Алексей Иванович",
   icons: {
     icon: "/favicon.ico",
     shortcut: "/favicon.ico",
     apple: "/apple-touch-icon.png",
   },
   openGraph: {
-    title: "Купить кондиционер в Симферополе | Кондиционеры в Крыму",
-    description:
-      "Купить кондиционер в Симферополе по выгодным ценам. Широкий выбор кондиционеров в Крыму. Установка кондиционеров в Симферополе и Крыму.",
-    url: "https://кондиционеры-в-крыму.рф",
-    siteName: "Кондиционеры в Крыму",
-    images: [
-      {
-        url: "/images/products/conditioner_air.png",
-        width: 1200,
-        height: 630,
-        alt: "Кондиционеры в Симферополе",
-      },
-    ],
+    siteName: BRAND_NAME,
+    images: [OG_IMAGE],
     locale: "ru_RU",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Купить кондиционер в Симферополе | Кондиционеры в Крыму",
-    description:
-      "Купить кондиционер в Симферополе по выгодным ценам. Широкий выбор кондиционеров в Крыму.",
-    images: ["/images/products/conditioner_air.png"],
+    images: [OG_IMAGE.url],
   },
   robots: {
     index: true,
@@ -108,14 +75,13 @@ export default function RootLayout({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "HVACBusiness",
-    "@id": "https://xn-----elcgfranhucdie6ae6c2b9ff.xn--p1ai/#business",
-    name: "Кондиционеры в Крыму",
-    image:
-      "https://xn-----elcgfranhucdie6ae6c2b9ff.xn--p1ai/images/products/conditioner_air.png",
+    "@id": BUSINESS_ID,
+    name: BRAND_NAME,
+    image: new URL(OG_IMAGE.url, SITE_URL).toString(),
     description:
       "Продажа и профессиональная установка кондиционеров в Симферополе и Крыму",
-    url: "https://xn-----elcgfranhucdie6ae6c2b9ff.xn--p1ai",
-    telephone: "+7-978-839-02-72",
+    url: SITE_URL.toString(),
+    telephone: PHONE_E164,
     address: {
       "@type": "PostalAddress",
       addressLocality: "Симферополь",
@@ -123,30 +89,18 @@ export default function RootLayout({
       addressCountry: "RU",
     },
     areaServed: [
-      {
-        "@type": "City",
-        name: "Симферополь",
-      },
-      {
-        "@type": "AdministrativeArea",
-        name: "Республика Крым",
-      },
+      { "@type": "City", name: "Симферополь" },
+      { "@type": "AdministrativeArea", name: "Республика Крым" },
     ],
     priceRange: "$$",
-    service: {
-      "@type": "Service",
-      name: "Установка кондиционеров",
-      provider: {
-        "@type": "HVACBusiness",
-        "@id":
-          "https://xn-----elcgfranhucdie6ae6c2b9ff.xn--p1ai/#business",
-        name: "Кондиционеры в Крыму",
-      },
+    makesOffer: {
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name: "Установка кондиционеров" },
     },
   };
 
   return (
-    <html lang="ru" className={`h-full antialiased ${anthropicSerif.variable}`}>
+    <html lang="ru" className={`h-full antialiased ${ptSerif.variable}`}>
       <head>
         <script
           type="application/ld+json"
@@ -155,10 +109,12 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col">
         <Metrica />
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
-        <AcCalculator />
+        <AntdRegistry>
+          <Header />
+          <main className="flex-1">{children}</main>
+          <Footer />
+          <AcCalculator />
+        </AntdRegistry>
       </body>
     </html>
   );

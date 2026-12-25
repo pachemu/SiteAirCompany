@@ -1,5 +1,9 @@
 "use client";
 
+import Link from "next/link";
+
+import { getNumericPrice, getPriceLabel, getPriceNote, getProductImages, getProductName } from "@/entities/product/lib/product-view";
+import { ProductLinks } from "@/entities/product/ui/product-links";
 import type { Product } from "@/entities/product/model/types";
 import { formatProductPrice } from "@/entities/product/lib/format-product-price";
 import { ProductDescription } from "@/entities/product/ui/product-description";
@@ -16,33 +20,30 @@ import {
 
 interface ProductDetailsWidgetProps {
   product: Product;
+  similar: Product[];
 }
 
-function hasPrice(price: Product["price"]) {
-  const numeric =
-    typeof price === "number"
-      ? price
-      : Number(String(price).replace(/[^0-9.-]+/g, ""));
-
-  return Number.isFinite(numeric) && numeric > 0;
-}
-
-export function ProductDetailsWidget({ product }: ProductDetailsWidgetProps) {
-  const rawImageUrl = product.imageUrl || "";
-  const images = rawImageUrl
-    .split(",")
-    .map((url) => url.trim())
-    .filter(
-      (url) =>
-        url.length > 0 && (url.startsWith("http") || url.startsWith("/")),
-    );
+export function ProductDetailsWidget({ product, similar }: ProductDetailsWidgetProps) {
+  const images = getProductImages(product);
 
   return (
     <div className="bg-[#f8fafc] py-8 pb-16 text-[#0c1527] md:py-12 md:pb-24">
       <div className="mx-auto w-full max-w-6xl px-4 md:px-6 xl:px-8">
+        <nav aria-label="Хлебные крошки" className="mb-5 flex flex-wrap items-center gap-2 text-sm text-[#475569]">
+          <Link href="/" className="py-1 hover:text-[#0e7490]">Главная</Link>
+          <span aria-hidden="true">/</span>
+          <Link href="/catalog" className="py-1 hover:text-[#0e7490]">Каталог</Link>
+          <span aria-hidden="true">/</span>
+          <Link
+            href={{ pathname: "/catalog", query: { area: product.category } }}
+            className="py-1 hover:text-[#0e7490]"
+          >
+            {product.category}
+          </Link>
+        </nav>
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-10 xl:gap-12">
           <div className="lg:col-span-6 xl:col-span-7 lg:sticky lg:top-24 lg:h-[calc(100vh-7rem)]">
-            <ProductGallery images={images} />
+            <ProductGallery images={images} name={getProductName(product)} />
           </div>
           <div className="flex w-full min-w-0 flex-col gap-5 lg:col-span-6 xl:col-span-5">
             <div className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[#0891b2]/10 px-3 py-1 text-xs font-bold text-[#0891b2]">
@@ -54,19 +55,21 @@ export function ProductDetailsWidget({ product }: ProductDetailsWidgetProps) {
 
             <div className="rounded-2xl bg-white p-6 shadow-sm">
               <div className="mb-1 text-xs font-bold uppercase tracking-wider text-[#64748b]">
-                Цена с установкой
+                {getPriceLabel(product)}
               </div>
               <div className="text-3xl font-extrabold leading-tight text-[#0c1527]">
-                {hasPrice(product.price)
+                {getNumericPrice(product.price)
                   ? formatProductPrice(product.price)
                   : "Цена по запросу"}
               </div>
               <p className="mt-1 text-xs text-[#64748b]">
-                Монтаж, доставка и пусконаладка включены
+                {getPriceNote(product)}
               </p>
             </div>
 
-            <ProductActionButtons />
+            <ProductActionButtons
+              buyLabel={product.category === "Мультисплит" ? "Заказать" : undefined}
+            />
 
             <ProductDescription product={product} />
 
@@ -75,28 +78,30 @@ export function ProductDetailsWidget({ product }: ProductDetailsWidgetProps) {
                 <ToolOutlined className="text-[#0891b2]" />
                 <div>
                   <div className="text-xs font-semibold text-[#0c1527]">Монтаж за 1 день</div>
-                  <div className="text-[10px] text-[#64748b]">2-3 часа</div>
+                  <div className="text-xs text-[#64748b]">
+                    Выезд и монтаж за 1 день, сама установка занимает 2–3 часа
+                  </div>
                 </div>
               </div>
               <div className="flex items-center gap-2.5 rounded-xl bg-white p-3 shadow-sm">
                 <SafetyCertificateOutlined className="text-[#0891b2]" />
                 <div>
                   <div className="text-xs font-semibold text-[#0c1527]">Чистая работа</div>
-                  <div className="text-[10px] text-[#64748b]">С пылесосом</div>
+                  <div className="text-xs text-[#64748b]">С пылесосом</div>
                 </div>
               </div>
               <div className="flex items-center gap-2.5 rounded-xl bg-white p-3 shadow-sm">
                 <CheckCircleOutlined className="text-[#22c55e]" />
                 <div>
                   <div className="text-xs font-semibold text-[#0c1527]">Гарантия 3 года</div>
-                  <div className="text-[10px] text-[#64748b]">Официальная</div>
+                  <div className="text-xs text-[#64748b]">Официальная</div>
                 </div>
               </div>
               <div className="flex items-center gap-2.5 rounded-xl bg-white p-3 shadow-sm">
                 <ClockCircleOutlined className="text-[#0891b2]" />
                 <div>
                   <div className="text-xs font-semibold text-[#0c1527]">Выезд бесплатно</div>
-                  <div className="text-[10px] text-[#64748b]">По Крыму</div>
+                  <div className="text-xs text-[#64748b]">По Крыму</div>
                 </div>
               </div>
             </div>
@@ -104,6 +109,12 @@ export function ProductDetailsWidget({ product }: ProductDetailsWidgetProps) {
             <ProductSpecs product={product} />
           </div>
         </div>
+        {similar.length > 0 && (
+          <section className="mt-12 space-y-4">
+            <h2 className="text-2xl font-bold">Похожие модели</h2>
+            <ProductLinks products={similar} />
+          </section>
+        )}
       </div>
     </div>
   );

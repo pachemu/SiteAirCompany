@@ -1,23 +1,56 @@
-import { getProductById } from "@/entities/product/api";
-import products from "@/entities/product/model/products.data.json";
-import { ProductDetailsWidget } from "@/widgets/product-details";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+
+import { getProductById, getProducts } from "@/entities/product/api";
+import { formatProductPrice } from "@/entities/product/lib/format-product-price";
+import {
+  getNumericPrice,
+  getProductImages,
+  getProductName,
+  getShortName,
+  getSimilarProducts,
+} from "@/entities/product/lib/product-view";
+import products from "@/entities/product/model/products.data.json";
 import type { Product } from "@/entities/product/model/types";
-import { SITE_URL } from "@/shared/config/site";
+import { ProductDetailsWidget } from "@/widgets/product-details";
+import { BRAND_NAME, BUSINESS_ID, OG_IMAGE, SITE_URL, pageUrl } from "@/shared/config/site";
 
 export function generateStaticParams() {
   return (products as Array<{ id: string }>).map((p) => ({ id: p.id }));
 }
 
-function getProductImageUrl(product: Product): string | null {
-  const firstImage = product.imageUrl
-    ?.split(",")
-    .map((url) => url.trim())
-    .find((url) => url.startsWith("/") || url.startsWith("http"));
+const MAX_TITLE = 65;
+const MAX_DESCRIPTION = 155;
 
-  if (!firstImage) return null;
-  return new URL(firstImage, SITE_URL).toString();
+function getImageUrl(product: Product): string | null {
+  const [firstImage] = getProductImages(product);
+  return firstImage ? new URL(firstImage, SITE_URL).toString() : null;
+}
+
+function getTitle(product: Product, all: Product[]): string {
+  let name = getShortName(product);
+  const twins = all.filter((item) => getShortName(item) === name);
+
+  if (twins.length > 1) {
+    name += ` (${twins.findIndex((item) => item.id === product.id) + 1})`;
+  }
+
+  const full = `${name} — купить в Симферополе`;
+  return full.length <= MAX_TITLE ? full : name.slice(0, MAX_TITLE);
+}
+
+function getDescription(product: Product): string {
+  const price = getNumericPrice(product.price);
+  const text = [
+    `${getShortName(product)} в Симферополе`,
+    price ? `: ${formatProductPrice(price)}.` : ".",
+    ` ${product.category}, мощность ${product.power}.`,
+    " Установка по Крыму, гарантия.",
+  ].join("");
+
+  return text.length <= MAX_DESCRIPTION
+    ? text
+    : `${text.slice(0, MAX_DESCRIPTION - 1).trimEnd()}…`;
 }
 
 export async function generateMetadata({
@@ -35,46 +68,32 @@ export async function generateMetadata({
     };
   }
 
-  const productName = `${product.brand} ${product.series} ${product.model}`;
-  const productUrl = new URL(`/catalog/${product.id}`, SITE_URL).toString();
-  const imageUrl = getProductImageUrl(product);
-  const numericPrice =
-    typeof product.price === "number"
-      ? product.price
-      : Number(String(product.price).replace(/[^0-9.-]+/g, ""));
-  const priceDescription =
-    Number.isFinite(numericPrice) && numericPrice > 0
-      ? ` Цена ${numericPrice.toLocaleString("ru-RU")} ₽`
-      : "";
-  const description =
-    product.description?.trim() ||
-    `${productName} в Симферополе и Крыму. Мощность ${product.power}, класс энергоэффективности ${product.energyClass}.${priceDescription} Продажа и установка.`;
+  const title = getTitle(product, await getProducts());
+  const description = getDescription(product);
+  const productUrl = pageUrl(`/catalog/${product.id}`);
+  const imageUrl = getImageUrl(product);
+  const image = imageUrl ? { url: imageUrl, alt: getProductName(product) } : OG_IMAGE;
 
   return {
-    title: `${productName} — купить с установкой в Крыму`,
+    title: { absolute: title },
     description,
     alternates: {
       canonical: productUrl,
     },
     openGraph: {
-      title: productName,
+      title,
       description,
       url: productUrl,
-      siteName: "Кондиционеры в Крыму",
+      siteName: BRAND_NAME,
       locale: "ru_RU",
       type: "website",
-      ...(imageUrl
-        ? {
-            images: [
-              {
-                url: imageUrl,
-                width: 1200,
-                height: 630,
-                alt: productName,
-              },
-            ],
-          }
-        : {}),
+      images: [image],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [image.url],
     },
   };
 }
@@ -89,14 +108,11 @@ export default async function Page({
 
   if (!product) return notFound();
 
-  const productUrl = new URL(`/catalog/${product.id}`, SITE_URL).toString();
-  const imageUrl = getProductImageUrl(product);
-  const numericPrice =
-    typeof product.price === "number"
-      ? product.price
-      : Number(String(product.price).replace(/[^0-9.-]+/g, ""));
-  const hasNumericPrice = Number.isFinite(numericPrice) && numericPrice > 0;
-  const productName = `${product.brand} ${product.series} ${product.model}`;
+  const productUrl = pageUrl(`/catalog/${product.id}`);
+  const imageUrl = getImageUrl(product);
+  const price = getNumericPrice(product.price);
+  const productName = getProductName(product);
+  const similar = getSimilarProducts(product, await getProducts());
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -115,18 +131,20 @@ export default async function Page({
         description:
           product.description?.trim() ||
           `${productName}. Продажа и установка в Симферополе и Крыму.`,
-        offers: {
-          "@type": "Offer",
-          "@id": `${productUrl}#offer`,
-          url: productUrl,
-          priceCurrency: "RUB",
-          availability: "https://schema.org/InStock",
-          ...(hasNumericPrice ? { price: numericPrice } : {}),
-          itemCondition: "https://schema.org/NewCondition",
-          seller: {
-            "@id": "https://xn-----elcgfranhucdie6ae6c2b9ff.xn--p1ai/#business",
-          },
-        },
+        ...(price
+          ? {
+              offers: {
+                "@type": "Offer",
+                "@id": `${productUrl}#offer`,
+                url: productUrl,
+                priceCurrency: "RUB",
+                price,
+                availability: "https://schema.org/InStock",
+                itemCondition: "https://schema.org/NewCondition",
+                seller: { "@id": BUSINESS_ID },
+              },
+            }
+          : {}),
       },
       {
         "@type": "BreadcrumbList",
@@ -136,13 +154,13 @@ export default async function Page({
             "@type": "ListItem",
             position: 1,
             name: "Главная",
-            item: SITE_URL.toString(),
+            item: pageUrl("/"),
           },
           {
             "@type": "ListItem",
             position: 2,
             name: "Каталог",
-            item: new URL("/catalog", SITE_URL).toString(),
+            item: pageUrl("/catalog"),
           },
           {
             "@type": "ListItem",
@@ -161,7 +179,7 @@ export default async function Page({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <ProductDetailsWidget product={product} />
+      <ProductDetailsWidget product={product} similar={similar} />
     </>
   );
 }
