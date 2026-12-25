@@ -9,9 +9,9 @@ export function RoomScene({ area, people, sunny }: RoomParams) {
       viewBox="0 0 400 240"
       role="img"
       aria-label={`Комната ${area} м², людей: ${people}, ${sunny ? "солнечная" : "теневая"} сторона`}
-      className="h-auto w-full rounded-2xl bg-[#0c1527]"
+      className="h-auto w-full rounded-2xl bg-[#f8fafc]"
     >
-      <rect x={left} y="20" width={width} height="200" rx="12" fill={sunny ? "#e0f2fe" : "#cbd5e1"} className="transition-all duration-500" />
+      <rect x={left} y="20" width={width} height="200" rx="12" fill={sunny ? "#e0f2fe" : "#cbd5e1"} stroke="#bae6fd" strokeWidth="2" className="transition-all duration-500" />
       <rect x={left} y="190" width={width} height="30" fill="#94a3b8" className="transition-all duration-500" />
 
       {/* окно */}

@@ -29,7 +29,7 @@ const CASCADE_UNITS = [
     wrapperClass: "right-[8%] top-[36%] z-20 w-[48%] animate-[float_5.5s_ease-in-out_1.2s_infinite]",
   },
   {
-    src: "/images/products/product-images/RAC2025/RAC-LIGHTERA-DC-INVERTER-PINK.jpg",
+    src: "/images/products/product-images/RAC2025/RAC-LIGHTERA-DC-INVERTER-PINK.webp",
     width: 751,
     height: 311,
     alt: "Haier Lightera — инверторная модель",
