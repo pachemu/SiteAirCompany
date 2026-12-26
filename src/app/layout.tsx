@@ -8,7 +8,7 @@ import { AcCalculator } from "@/widgets/ac-calculator/ui/ac-calculator";
 
 import "./globals.css";
 import { Metrica } from "@/widgets/metrica/metrica";
-import { PHONE_E164 } from "@/shared/config/contacts";
+import { EMAIL, PHONE_E164 } from "@/shared/config/contacts";
 import { BRAND_NAME, BUSINESS_ID, OG_IMAGE, SITE_URL } from "@/shared/config/site";
 
 const ptSerif = localFont({
@@ -82,6 +82,7 @@ export default function RootLayout({
       "Продажа и профессиональная установка кондиционеров в Симферополе и Крыму",
     url: SITE_URL.toString(),
     telephone: PHONE_E164,
+    email: EMAIL,
     address: {
       "@type": "PostalAddress",
       addressLocality: "Симферополь",

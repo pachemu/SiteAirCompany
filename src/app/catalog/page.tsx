@@ -7,7 +7,7 @@ import { CatalogShowcase } from "@/widgets/catalog-showcase";
 import type { Metadata } from "next";
 
 import { ProductLinks } from "@/entities/product/ui/product-links";
-import { BRAND_NAME, OG_IMAGE } from "@/shared/config/site";
+import { BRAND_NAME, OG_IMAGE, pageUrl } from "@/shared/config/site";
 
 export const metadata: Metadata = {
   title: { absolute: "Каталог кондиционеров в Симферополе — цены в Крыму" },
@@ -26,6 +26,15 @@ export const metadata: Metadata = {
     locale: "ru_RU",
     type: "website",
   },
+};
+
+const BREADCRUMB_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Главная", item: pageUrl("/") },
+    { "@type": "ListItem", position: 2, name: "Каталог", item: pageUrl("/catalog") },
+  ],
 };
 
 export default async function CatalogPage() {
@@ -48,6 +57,10 @@ export default async function CatalogPage() {
 
   return (
     <div className="flex flex-1 bg-[#f8fafc] text-[#0c1527]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(BREADCRUMB_JSON_LD) }}
+      />
       <div className="mx-auto flex w-full flex-1 flex-col gap-8 px-4 py-8 md:px-6 xl:px-8">
         <h1 className="text-3xl font-bold tracking-tight text-[#0c1527] md:text-4xl">
           Каталог кондиционеров в Симферополе
