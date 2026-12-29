@@ -15,7 +15,7 @@ export default function GlobalError({
             <p style={{ marginTop: "0.5rem", color: "#64748b" }}>Попробуйте перезагрузить страницу</p>
             <button
               onClick={() => reset()}
-              style={{ marginTop: "1rem", padding: "0.5rem 1.5rem", borderRadius: "0.75rem", background: "#0891b2", color: "#fff", border: "none", cursor: "pointer", fontWeight: 600 }}
+              style={{ marginTop: "1rem", padding: "0.5rem 1.5rem", borderRadius: "0.75rem", background: "#0e7490", color: "#fff", border: "none", cursor: "pointer", fontWeight: 600 }}
             >
               Попробовать снова
             </button>

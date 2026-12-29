@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 
-import { getNumericPrice, getPriceLabel, getPriceNote, getProductImages, getProductName } from "@/entities/product/lib/product-view";
+import { getNumericPrice, getPriceLabel, getPriceNote, getProductKind, getProductImages, getProductName, getCoolingKw, getHeatingLimit, getLeadModel, getStockInfo } from "@/entities/product/lib/product-view";
 import { ProductLinks } from "@/entities/product/ui/product-links";
 import type { Product } from "@/entities/product/model/types";
 import { formatProductPrice } from "@/entities/product/lib/format-product-price";
@@ -10,6 +10,8 @@ import { ProductDescription } from "@/entities/product/ui/product-description";
 import { ProductMainHeader } from "@/entities/product/ui/product-main-header";
 import { ProductGallery } from "@/entities/product/ui/product-gallery";
 import { ProductSpecs } from "@/entities/product/ui/product-specs";
+import { RoomFit } from "@/features/cool-room/ui/room-fit";
+import { ProductLeadButton } from "@/features/lead-request";
 import { ProductActionButtons } from "@/features/product-actions/ui/product-action-buttons";
 import {
   CheckCircleOutlined,
@@ -25,9 +27,10 @@ interface ProductDetailsWidgetProps {
 
 export function ProductDetailsWidget({ product, similar }: ProductDetailsWidgetProps) {
   const images = getProductImages(product);
+  const stock = getStockInfo(product);
 
   return (
-    <div className="bg-[#f8fafc] py-8 pb-16 text-[#0c1527] md:py-12 md:pb-24">
+    <div data-lead-model={getLeadModel(product)} className="bg-[#f8fafc] py-8 pb-16 text-[#0c1527] md:py-12 md:pb-24">
       <div className="mx-auto w-full max-w-6xl px-4 md:px-6 xl:px-8">
         <nav aria-label="Хлебные крошки" className="mb-5 flex flex-wrap items-center gap-2 text-sm text-[#475569]">
           <Link href="/" className="py-1 hover:text-[#0e7490]">Главная</Link>
@@ -46,9 +49,12 @@ export function ProductDetailsWidget({ product, similar }: ProductDetailsWidgetP
             <ProductGallery images={images} name={getProductName(product)} />
           </div>
           <div className="flex w-full min-w-0 flex-col gap-5 lg:col-span-6 xl:col-span-5">
-            <div className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[#0891b2]/10 px-3 py-1 text-xs font-bold text-[#0891b2]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#22c55e]" />
-              В наличии
+            <div className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[#ecfeff] px-3 py-1 text-xs font-bold text-[#155e75]">
+              <span
+                aria-hidden="true"
+                className={`h-1.5 w-1.5 rounded-full ${stock.status === "in_stock" ? "bg-[#22c55e]" : "bg-[#64748b]"}`}
+              />
+              {stock.label}
             </div>
 
             <ProductMainHeader product={product} />
@@ -68,8 +74,20 @@ export function ProductDetailsWidget({ product, similar }: ProductDetailsWidgetP
             </div>
 
             <ProductActionButtons
-              buyLabel={product.category === "Мультисплит" ? "Заказать" : undefined}
+              buyLabel={getProductKind(product) !== "set" ? "Заказать" : undefined}
             />
+
+            {getProductKind(product) === "set" && getCoolingKw(product) > 0 ? (
+              <RoomFit modelKw={getCoolingKw(product)} leadModel={getLeadModel(product)} />
+            ) : (
+              <ProductLeadButton product={product} source="product_page" />
+            )}
+
+            {getProductKind(product) === "set" && getHeatingLimit(product) >= 20 && (
+              <Link href="/kondicionery-dlya-obogreva" className="py-1 text-sm font-semibold text-[#0e7490] underline">
+                Все модели с обогревом до −20&nbsp;°C и ниже
+              </Link>
+            )}
 
             <ProductDescription product={product} />
 

@@ -136,6 +136,17 @@
     }
   }
 
+  /* Кольцо фокуса для клавиатуры; на тёмном фоне белое */
+  :focus-visible {
+    outline: 3px solid #0e7490;
+    outline-offset: 2px;
+  }
+
+  .on-dark :focus-visible,
+  footer :focus-visible {
+    outline-color: #ffffff;
+  }
+
   html {
     line-height: 1.15;
     -webkit-text-size-adjust: 100%;
@@ -254,7 +265,17 @@
 
   .ant-pagination .ant-pagination-item-active a,
   .ant-pagination .ant-pagination-item-active:hover a {
-    color: #0891b2;
+    color: #0e7490;
+  }
+
+  /* серый по умолчанию у antd не читается на белом (1.8:1) */
+  .ant-select-placeholder,
+  .ant-select-selection-placeholder {
+    color: #64748b !important;
+  }
+
+  .ant-input::placeholder {
+    color: #64748b !important;
   }
 }
 

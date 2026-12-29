@@ -154,6 +154,7 @@ export function CatalogFiltersPanel({
                 <Button
                   key={feature}
                   type={isActive ? "primary" : "default"}
+                  aria-pressed={isActive}
                   onClick={() => onFeatureToggle(feature)}
                   className={isActive ? "bg-[#38BDF8] text-[#0F172A]" : "bg-[#F8FAFC] text-[#0F172A] hover:!border-[#38BDF8] hover:!text-[#0284C7]"}
                 >
@@ -169,6 +170,7 @@ export function CatalogFiltersPanel({
                     <Button
                       key={feature}
                       type={isActive ? "primary" : "default"}
+                      aria-pressed={isActive}
                       onClick={() => onFeatureToggle(feature)}
                       className={isActive ? "bg-[#38BDF8] text-[#0F172A]" : "bg-[#F8FAFC] text-[#0F172A] hover:!border-[#38BDF8] hover:!text-[#0284C7]"}
                     >

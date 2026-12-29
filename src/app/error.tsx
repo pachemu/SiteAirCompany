@@ -18,7 +18,7 @@ export default function GlobalError({
 
   return (
     <div className="mx-auto flex min-h-[65vh] max-w-2xl flex-col items-center justify-center gap-5 px-4 py-12 text-center text-[#0c1527]">
-      <div className="inline-flex rounded-full border border-[#0891b2]/30 bg-[#0891b2]/10 px-4 py-2 text-sm font-medium text-[#0891b2]">
+      <div className="inline-flex rounded-full border border-[#0891b2]/30 bg-[#0891b2]/10 px-4 py-2 text-sm font-medium text-[#155e75]">
         Мы уже на месте
       </div>
       <h1 className="text-3xl font-semibold tracking-tight">
@@ -32,7 +32,7 @@ export default function GlobalError({
         <button
           type="button"
           onClick={() => reset()}
-          className="inline-flex h-11 items-center justify-center rounded-xl bg-[#0ea5e9] px-5 text-sm font-medium text-white! shadow-sm"
+          className="inline-flex h-11 items-center justify-center rounded-xl bg-[#0e7490] px-5 text-sm font-medium text-white! shadow-sm"
         >
           Попробовать снова
         </button>

@@ -6,9 +6,12 @@ import { formatProductPrice } from "@/entities/product/lib/format-product-price"
 import {
   getNumericPrice,
   getProductImages,
+  getProductKind,
   getProductName,
+  KIND_LABEL,
   getShortName,
   getSimilarProducts,
+  getStockInfo,
 } from "@/entities/product/lib/product-view";
 import products from "@/entities/product/model/products.data.json";
 import type { Product } from "@/entities/product/model/types";
@@ -28,24 +31,30 @@ function getImageUrl(product: Product): string | null {
 }
 
 function getTitle(product: Product, all: Product[]): string {
-  let name = getShortName(product);
-  const twins = all.filter((item) => getShortName(item) === name);
+  const kind = getProductKind(product);
+  const nameOf = (item: Product) =>
+    getProductKind(item) === "set"
+      ? getShortName(item)
+      : `${getShortName(item)}, ${KIND_LABEL[getProductKind(item)]}`;
+  let name = nameOf(product);
+  const twins = all.filter((item) => nameOf(item) === name);
 
   if (twins.length > 1) {
     name += ` (${twins.findIndex((item) => item.id === product.id) + 1})`;
   }
 
-  const full = `${name} — купить в Симферополе`;
+  const full = `${name} — ${kind === "set" ? "купить в Симферополе" : "Симферополь"}`;
   return full.length <= MAX_TITLE ? full : name.slice(0, MAX_TITLE);
 }
 
 function getDescription(product: Product): string {
   const price = getNumericPrice(product.price);
+  const kind = getProductKind(product);
   const text = [
     `${getShortName(product)} в Симферополе`,
     price ? `: ${formatProductPrice(price)}.` : ".",
-    ` ${product.category}, мощность ${product.power}.`,
-    " Установка по Крыму, гарантия.",
+    ` ${KIND_LABEL[kind][0].toUpperCase()}${KIND_LABEL[kind].slice(1)}, мощность ${product.power} кВт.`,
+    kind === "set" ? " Установка по Крыму, гарантия." : " Монтаж уточняйте.",
   ].join("");
 
   return text.length <= MAX_DESCRIPTION
@@ -113,6 +122,7 @@ export default async function Page({
   const price = getNumericPrice(product.price);
   const productName = getProductName(product);
   const similar = getSimilarProducts(product, await getProducts());
+  const availability = getStockInfo(product).schema;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -139,7 +149,7 @@ export default async function Page({
                 url: productUrl,
                 priceCurrency: "RUB",
                 price,
-                availability: "https://schema.org/InStock",
+                ...(availability ? { availability } : {}),
                 itemCondition: "https://schema.org/NewCondition",
                 seller: { "@id": BUSINESS_ID },
               },

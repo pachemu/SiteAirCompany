@@ -5,6 +5,7 @@ import { CoolRoom } from "@/features/cool-room";
 import { getProducts } from "@/entities/product/api";
 import { getNumericPrice, getProductName } from "@/entities/product/lib/product-view";
 import { ProductLinks } from "@/entities/product/ui/product-links";
+import { LANDINGS } from "@/shared/config/landings";
 import { PHONE_HUMAN } from "@/shared/config/contacts";
 
 const FAQ = [
@@ -68,6 +69,16 @@ export async function HomeSeo() {
         <section className="flex flex-col gap-4">
           <h2 className="text-2xl font-bold">Кондиционеры по типам</h2>
           <div className="flex flex-wrap gap-2">
+            {LANDINGS.map(({ href, label }) => (
+              <Link
+                key={href}
+                href={href}
+                prefetch={false}
+                className="rounded-full border border-[#0e7490] bg-[#ecfeff] px-4 py-2.5 text-sm font-semibold text-[#155e75]"
+              >
+                {label}
+              </Link>
+            ))}
             {categories.map((category) => (
               <Link
                 key={category}

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
+import { PT_Serif } from "next/font/google";
 import { AntdRegistry } from "@ant-design/nextjs-registry";
 
 import { Footer } from "@/widgets/footer";
 import { Header } from "@/widgets/header";
+import { MobileCta } from "@/widgets/mobile-cta";
 import { AcCalculator } from "@/widgets/ac-calculator/ui/ac-calculator";
 
 import "./globals.css";
@@ -11,8 +12,8 @@ import { Metrica } from "@/widgets/metrica/metrica";
 import { EMAIL, PHONE_E164 } from "@/shared/config/contacts";
 import { BRAND_NAME, BUSINESS_ID, OG_IMAGE, SITE_URL } from "@/shared/config/site";
 
-const ptSerif = localFont({
-  src: "./fonts/PTSerif-Regular.woff2",
+const ptSerif = PT_Serif({
+  subsets: ["cyrillic", "latin"],
   weight: "400",
   variable: "--font-serif",
   display: "swap",
@@ -115,6 +116,7 @@ export default function RootLayout({
           <main className="flex-1">{children}</main>
           <Footer />
           <AcCalculator />
+          <MobileCta />
         </AntdRegistry>
       </body>
     </html>
