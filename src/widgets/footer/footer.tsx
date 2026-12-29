@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { LeadRequestButton } from "@/features/lead-request";
+import { LANDINGS } from "@/shared/config/landings";
 import { EMAIL, PHONE_E164, PHONE_HUMAN } from "@/shared/config/contacts";
 
 export function Footer() {
   return (
-    <footer className="bg-[#0c1527] px-4 pb-24 pt-10 text-white md:pt-16">
+    <footer className="bg-[#0c1527] px-4 pb-28 pt-10 text-white md:pt-16">
       <div className="mx-auto max-w-6xl">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
           <div className="flex flex-col gap-4">
@@ -19,13 +20,22 @@ export function Footer() {
 
           <div className="flex flex-col gap-4">
             <p className="m-0 font-semibold">Навигация</p>
-            <nav className="flex flex-col gap-2">
+            <nav aria-label="Разделы сайта" className="flex flex-col gap-2">
               <Link
                 href="/catalog"
                 className="py-1 text-sm text-white/70 transition-colors hover:text-[#22d3ee]"
               >
                 Каталог товаров
               </Link>
+              {LANDINGS.map(({ href, label }) => (
+                <Link
+                  key={href}
+                  href={href}
+                  className="py-1 text-sm text-white/70 transition-colors hover:text-[#22d3ee]"
+                >
+                  {label}
+                </Link>
+              ))}
               <Link
                 href="/about"
                 className="py-1 text-sm text-white/70 transition-colors hover:text-[#22d3ee]"
@@ -36,7 +46,7 @@ export function Footer() {
           </div>
 
           <div className="flex flex-col gap-4 md:items-end">
-            <LeadRequestButton className="min-h-11 w-fit rounded-full bg-cyan-700 px-5 text-sm font-semibold text-white! hover:bg-cyan-800">
+            <LeadRequestButton source="footer" className="min-h-11 w-fit rounded-full bg-cyan-700 px-5 text-sm font-semibold text-white! hover:bg-cyan-800">
               Связаться с нами
             </LeadRequestButton>
             <div className="flex flex-col gap-2 md:items-end">

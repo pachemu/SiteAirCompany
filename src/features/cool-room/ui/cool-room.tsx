@@ -18,7 +18,7 @@ export function CoolRoom({ models }: { models: RoomModel[] }) {
   const kwText = kw.toLocaleString("ru-RU");
 
   return (
-    <section className="rounded-3xl bg-white p-4 shadow-sm md:p-6">
+    <section id="podbor" className="scroll-mt-28 rounded-3xl bg-white p-4 shadow-sm md:p-6">
       <h2 className="text-2xl font-bold">Примерьте кондиционер к своей комнате</h2>
       <div className="mt-4 grid grid-cols-1 gap-6 lg:grid-cols-2">
         <div className="space-y-4">
@@ -50,15 +50,25 @@ export function CoolRoom({ models }: { models: RoomModel[] }) {
             </p>
           )}
           {picks.map((model) => (
-            <Link key={model.id} href={`/catalog/${model.id}`} prefetch={false} className="block rounded-2xl border border-[#cbd5e1] p-3 text-sm hover:border-[#0e7490]">
-              <span className="block break-words">{model.name}</span>
-              <span className="font-bold">
-                {model.kw.toLocaleString("ru-RU")} кВт · {formatProductPrice(model.price)} с установкой
-              </span>
-            </Link>
+            <div key={model.id} className="rounded-2xl border border-[#cbd5e1] p-3 text-sm">
+              <Link href={`/catalog/${model.id}`} prefetch={false} className="block hover:text-[#0e7490]">
+                <span className="block break-words underline">{model.name}</span>
+                <span className="font-bold">
+                  {model.kw.toLocaleString("ru-RU")} кВт · {formatProductPrice(model.price)} с установкой
+                </span>
+              </Link>
+              <LeadRequestButton
+                source="room_picker"
+                defaultModel={`${model.name}, ${formatProductPrice(model.price)} (с установкой); комната ${area} м²`}
+                className="mt-2 min-h-11 w-full rounded-xl bg-[#ecfeff] px-3 font-semibold text-[#155e75] hover:bg-[#cffafe]"
+              >
+                Заявка на эту модель
+              </LeadRequestButton>
+            </div>
           ))}
           <LeadRequestButton
-            defaultModel={`${area} м², ${kwText} кВт${picks[0] ? `, ${picks[0].name}` : ""}`.slice(0, 120)}
+            source="room_picker"
+            defaultModel={`Комната ${area} м², нужно около ${kwText} кВт`}
             className="min-h-12 w-full rounded-xl bg-cyan-700 px-4 text-sm font-semibold text-white hover:bg-cyan-800"
           >
             Заявка на подбор

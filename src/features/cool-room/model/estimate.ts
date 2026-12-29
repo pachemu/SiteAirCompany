@@ -8,11 +8,21 @@ export function estimateKw({ area, people, sunny }: RoomParams) {
   return Math.round(base * (sunny ? 1.15 : 1) * 10) / 10;
 }
 
+function maxSuitableKw(kw: number) {
+  return Math.max(kw * 1.3, kw + 0.8, 2.7); // меньше ~2 кВт моделей нет
+}
+
+export type Fit = "weak" | "ok" | "excess";
+
+export function getFit(modelKw: number, needKw: number): Fit {
+  if (modelKw < needKw - 0.1) return "weak";
+  return modelKw > maxSuitableKw(needKw) ? "excess" : "ok";
+}
+
 /** Самые доступные модели с запасом мощности не больше 30% (минимум 0,8 кВт). */
 export function pickModels(models: RoomModel[], kw: number) {
-  const max = Math.max(kw * 1.3, kw + 0.8, 2.7); // меньше ~2 кВт моделей нет
   return models
-    .filter((model) => model.kw >= kw - 0.1 && model.kw <= max)
+    .filter((model) => getFit(model.kw, kw) === "ok")
     .sort((a, b) => a.price - b.price)
     .slice(0, 3);
 }

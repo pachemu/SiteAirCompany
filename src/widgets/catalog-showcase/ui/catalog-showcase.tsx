@@ -82,6 +82,16 @@ export function CatalogShowcase({
         pageSize={PAGE_SIZE}
         onChange={(page) => updateFilters({ ...draftFilters, page })}
         showSizeChanger={false}
+        itemRender={(page, type, original) =>
+          // по умолчанию antd рисует <a> без href: поисковики и Lighthouse считают такие ссылки пустыми
+          type === "page" ? (
+            <a href={`?page=${page}`} tabIndex={-1} onClick={(event) => event.preventDefault()}>
+              {page}
+            </a>
+          ) : (
+            original
+          )
+        }
       />
     </div>
   );

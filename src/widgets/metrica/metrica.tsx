@@ -2,8 +2,24 @@
 "use client"; // Обязательно, так как метрика работает с браузерным window
 
 import Script from "next/script";
+import { useEffect } from "react";
+
+import { trackGoal } from "@/shared/lib/analytics";
 
 export const Metrica = () => {
+  // один обработчик на все ссылки tel: и t.me
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      const link = (event.target as Element).closest("a");
+      const href = link?.getAttribute("href") ?? "";
+      if (link?.dataset.goal) return;
+      if (href.startsWith("tel:")) trackGoal("click_phone", { page: location.pathname });
+      if (href.startsWith("https://t.me/")) trackGoal("click_telegram", { page: location.pathname });
+    };
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, []);
+
   return (
     <>
       <Script id="yandex-metrica" strategy="afterInteractive">

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { createPortal } from "react-dom";
 
 import { TELEGRAM_LINK } from "@/shared/config/contacts";
+import { trackGoal } from "@/shared/lib/analytics";
 import { buildLeadText } from "../model/lead-text";
 
 const FIELD =
@@ -16,8 +17,10 @@ const SECONDARY =
 export function LeadRequestDialog({
   onClose,
   defaultModel,
+  source,
 }: {
   onClose: () => void;
+  source: string;
   defaultModel?: string;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -38,6 +41,7 @@ export function LeadRequestDialog({
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const get = (key: string) => String(data.get(key) ?? "").trim();
+    trackGoal("submit_lead_form", { source });
     setText(
       buildLeadText({
         name: get("name"),
@@ -52,6 +56,7 @@ export function LeadRequestDialog({
     try {
       await navigator.clipboard.writeText(text);
       setCopyState("done");
+      trackGoal("copy_lead_request", { source });
     } catch {
       setCopyState("failed");
     }
@@ -87,12 +92,14 @@ export function LeadRequestDialog({
               Заявка ещё не отправлена. Откройте Telegram и нажмите «Отправить»
               в чате.
             </p>
-            <pre className="whitespace-pre-wrap break-words rounded-xl bg-[#f1f5f9] p-3 font-sans text-sm">
+            <pre className="ym-hide-content whitespace-pre-wrap break-words rounded-xl bg-[#f1f5f9] p-3 font-sans text-sm">
               {text}
             </pre>
             <a
               href={`${TELEGRAM_LINK}?text=${encodeURIComponent(text)}`}
               target="_blank"
+              data-goal="click_telegram_lead"
+              onClick={() => trackGoal("click_telegram_lead", { source })}
               rel="noopener noreferrer"
               className={`${PRIMARY} text-white!`}
             >
@@ -110,7 +117,7 @@ export function LeadRequestDialog({
           <form onSubmit={handleSubmit} className="space-y-3">
             <label className="block text-sm font-medium">
               Имя*
-              <input name="name" required maxLength={60} autoComplete="name" pattern=".*\S.*" className={FIELD} />
+              <input name="name" required maxLength={60} autoComplete="name" pattern=".*\S.*" className={`${FIELD} ym-disable-keys`} />
             </label>
             <label className="block text-sm font-medium">
               Телефон*
@@ -123,16 +130,16 @@ export function LeadRequestDialog({
                 pattern="\+?[0-9 \(\)\-]{10,20}"
                 title="Не меньше 10 знаков: цифры, пробелы, скобки, дефис"
                 placeholder="+7 (978) 000-00-00"
-                className={FIELD}
+                className={`${FIELD} ym-disable-keys`}
               />
             </label>
             <label className="block text-sm font-medium">
               Площадь / модель
-              <input name="model" defaultValue={defaultModel} maxLength={120} className={FIELD} />
+              <input name="model" defaultValue={defaultModel} maxLength={200} className={FIELD} />
             </label>
             <label className="block text-sm font-medium">
               Комментарий
-              <textarea name="comment" rows={3} maxLength={500} className={FIELD} />
+              <textarea name="comment" rows={3} maxLength={500} className={`${FIELD} ym-disable-keys`} />
             </label>
             <button type="submit" className={PRIMARY}>
               Сформировать заявку

@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
-      <div className="relative bg-gradient-to-br from-cyan-700 via-cyan-700 to-blue-700">
+      <div className="on-dark relative bg-gradient-to-br from-cyan-700 via-cyan-700 to-blue-700">
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           <div className="absolute -left-32 top-0 h-96 w-96 rounded-full bg-cyan-400/20 blur-3xl" />
           <div className="absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-blue-500/20 blur-3xl" />

@@ -12,7 +12,7 @@ export function ProductActionButtons({ buyLabel = "Купить с устано�
         type="primary"
         size="large"
         icon={<ShoppingCart className="h-4 w-4" />}
-        className="!flex-auto !rounded-xl !bg-[#0ea5e9] !border-[#0ea5e9] !text-white !font-semibold hover:!bg-[#0284c7]"
+        className="!flex-auto !rounded-xl !bg-[#0e7490] !border-[#0e7490] !text-white !font-semibold hover:!bg-[#155e75]"
         href={TELEGRAM_LINK}
         target="_blank"
         rel="noopener noreferrer"
@@ -22,7 +22,7 @@ export function ProductActionButtons({ buyLabel = "Купить с устано�
       <Button
         size="large"
         icon={<Phone className="h-4 w-4" />}
-        className="!flex-auto !rounded-xl !border-[#e2e8f0] !text-[#334155] hover:!border-[#0891b2] hover:!text-[#0891b2]"
+        className="!flex-auto !rounded-xl !border-[#e2e8f0] !text-[#334155] hover:!border-[#0e7490] hover:!text-[#0e7490]"
         href={`tel:${PHONE_E164}`}
       >
         Позвонить

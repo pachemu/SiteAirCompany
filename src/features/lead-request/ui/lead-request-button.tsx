@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 
+import { trackGoal } from "@/shared/lib/analytics";
+
 import { LeadRequestDialog } from "./lead-request-dialog";
 
 export function LeadRequestButton({
@@ -9,24 +11,38 @@ export function LeadRequestButton({
   children,
   onClose,
   defaultModel,
+  getDefaultModel,
+  source,
 }: {
   className: string;
   children: React.ReactNode;
   onClose?: () => void;
   defaultModel?: string;
+  /** Если модель известна только в момент клика (нижняя панель). */
+  getDefaultModel?: () => string | undefined;
+  /** Откуда открыли окно: уходит параметром в цели Метрики. */
+  source: string;
 }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState<{ model?: string } | null>(null);
 
   return (
     <>
-      <button type="button" className={className} onClick={() => setOpen(true)}>
+      <button
+        type="button"
+        className={className}
+        onClick={() => {
+          trackGoal("open_lead_modal", { source });
+          setOpen({ model: getDefaultModel?.() ?? defaultModel });
+        }}
+      >
         {children}
       </button>
       {open && (
         <LeadRequestDialog
-          defaultModel={defaultModel}
+          source={source}
+          defaultModel={open.model}
           onClose={() => {
-            setOpen(false);
+            setOpen(null);
             onClose?.();
           }}
         />

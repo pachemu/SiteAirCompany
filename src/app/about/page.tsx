@@ -5,7 +5,7 @@ import { BRAND_NAME, OG_IMAGE } from "@/shared/config/site";
 import { PHONE_E164, PHONE_HUMAN, TELEGRAM_LINK } from "@/shared/config/contacts";
 
 export const metadata: Metadata = {
-  title: { absolute: "Монтаж кондиционеров в Симферополе — о компании" },
+  title: { absolute: "О компании — кондиционеры в Симферополе и Крыму" },
   description:
     "ИП Ионин Алексей Иванович — продажа и профессиональная установка кондиционеров в Симферополе и по всему Крыму. Гарантия, чистый монтаж, подбор мощности.",
   alternates: {
@@ -122,7 +122,7 @@ export default function AboutPage() {
           </div>
 
           <div className="relative mx-auto max-w-6xl">
-            <nav className="mb-8 flex items-center gap-2 text-sm text-white/80">
+            <nav aria-label="Хлебные крошки" className="mb-8 flex items-center gap-2 text-sm text-white/80">
               <Link href="/" className="transition-colors hover:text-white">
                 Главная
               </Link>
@@ -235,7 +235,7 @@ export default function AboutPage() {
                 <p className="text-lg font-bold text-[#0c1527] md:text-xl">
                   Готовы к идеальному микроклимату?
                 </p>
-                <p className="mt-2 text-sm text-[#64748b] md:text-base">
+                <p className="mt-2 text-sm text-[#475569] md:text-base">
                   Свяжитесь с нами для консультации по установке в Симферополе.
                 </p>
               </div>

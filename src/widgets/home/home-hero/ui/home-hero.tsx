@@ -100,7 +100,7 @@ export function HomeHero() {
           </div>
 
           <h1 className="font-serif text-4xl font-normal leading-[1.08] tracking-tight text-white md:text-5xl lg:text-[3.5rem] xl:text-[3.75rem]">
-            Профессиональный монтаж и ремонт кондиционеров в Симферополе
+            Кондиционеры в Симферополе: продажа, монтаж и ремонт
           </h1>
 
           <p className="max-w-lg text-base leading-relaxed text-white/80 md:text-lg">

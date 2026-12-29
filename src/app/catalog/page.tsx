@@ -5,8 +5,10 @@ import {
 } from "@/features/catalog-filters";
 import { CatalogShowcase } from "@/widgets/catalog-showcase";
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { ProductLinks } from "@/entities/product/ui/product-links";
+import { LANDINGS } from "@/shared/config/landings";
 import { BRAND_NAME, OG_IMAGE, pageUrl } from "@/shared/config/site";
 
 export const metadata: Metadata = {
@@ -65,6 +67,17 @@ export default async function CatalogPage() {
         <h1 className="text-3xl font-bold tracking-tight text-[#0c1527] md:text-4xl">
           Каталог кондиционеров в Симферополе
         </h1>
+        <nav aria-label="Подборки" className="flex flex-wrap gap-2">
+          {[...LANDINGS, { href: "/#podbor", label: "Подобрать по площади" }].map(({ href, label }) => (
+            <Link
+              key={href}
+              href={href}
+              className="rounded-full border border-[#cbd5e1] bg-white px-4 py-2.5 text-sm font-medium hover:border-[#0e7490] hover:text-[#0e7490]"
+            >
+              {label}
+            </Link>
+          ))}
+        </nav>
         <CatalogShowcase
           products={catalogProducts}
           totalProducts={catalogProducts.length}

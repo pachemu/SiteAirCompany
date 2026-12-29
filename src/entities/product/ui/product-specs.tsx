@@ -55,7 +55,7 @@ export function ProductSpecs({ product }: ProductSpecsProps) {
   ];
 
   return (
-    <div className="w-full overflow-hidden rounded-2xl bg-white p-6 shadow-sm [&_.ant-descriptions]:w-full [&_.ant-descriptions-view]:w-full [&_.ant-descriptions-view>table]:w-full [&_.ant-descriptions-item-content]:break-words [&_.ant-descriptions-item-content]:whitespace-normal">
+    <div className="w-full overflow-hidden rounded-2xl bg-white p-6 shadow-sm [&_.ant-descriptions]:w-full [&_.ant-descriptions-view]:w-full [&_.ant-descriptions-view>table]:w-full [&_.ant-descriptions-item-content]:break-words [&_.ant-descriptions-item-content]:whitespace-normal [&_.ant-descriptions-item-label]:!text-[#475569]">
       <Descriptions
         title="Технические характеристики"
         column={1}

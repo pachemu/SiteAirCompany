@@ -1,3 +1,5 @@
+import type { StockStatus } from "../config/availability";
+
 export type Product = {
   id: string;
   category: string;
@@ -13,4 +15,5 @@ export type Product = {
   createdAt?: string | Date;
   name: string;
   area: string;
+  stock?: StockStatus;
 };

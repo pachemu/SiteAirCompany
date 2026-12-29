@@ -1,5 +1,7 @@
 import { ProductCard, type Product } from "@/entities/product";
 
+import { ProductLeadButton } from "@/features/lead-request";
+
 type CatalogGridProps = {
   products: Product[];
   onReset: () => void;
@@ -27,7 +29,12 @@ export function CatalogGrid({ products, onReset }: CatalogGridProps) {
   return (
     <div className="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 auto-rows-fr items-stretch [&>*]:min-w-0">
       {products.map((product, index) => (
-        <ProductCard key={product.id} product={product} priority={index < 2} />
+        <ProductCard
+          key={product.id}
+          product={product}
+          priority={index < 2}
+          actions={<ProductLeadButton product={product} source="catalog" />}
+        />
       ))}
     </div>
   );
